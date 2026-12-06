@@ -6,13 +6,13 @@ from psycopg.rows import dict_row
 from werkzeug.security import generate_password_hash
 
 app = Flask(__name__)                          # creates flask application instance
-# @app.route('/getUsers', methods= ['GET'])      # @app.route() defines/registers the API endpoints and methods=['GET'] allows GET requests.
-# def getUsers():
-#     connection = get_connection()
-#     cursor = connection.cursor(row_factory=dict_row)  # we use dict_row to get the result set as a list of dictionaries, where each dictionary represents a row and the keys are the column names.
-#     cursor.execute("select id, username, email from users")
-#     result = cursor.fetchall()
-#     return result                              # jasonify returns a json response.
+@app.route('/getUsers', methods= ['GET'])      # @app.route() defines/registers the API endpoints and methods=['GET'] allows GET requests.
+def getUsers():
+    connection = get_connection()
+    cursor = connection.cursor(row_factory=dict_row)  # we use dict_row to get the result set as a list of dictionaries, where each dictionary represents a row and the keys are the column names.
+    cursor.execute("select id, username, email from users")
+    result = cursor.fetchall()
+    return result                              # jasonify returns a json response.
 
 @app.route('/adduser', methods = ['POST'])
 def addUser():

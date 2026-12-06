@@ -1,4 +1,11 @@
+# enviroment variables
 .env
+
+# python
 .venv/
 venv/
 __pycache__/
+*.pyc
+
+# postgreSQL embedded SQL files
+*.pgc

@@ -13,10 +13,10 @@ def get_connection():
     """
     # Retrieve database connection parameters from environment variables
     connection_result = psycopg.connect(
-        host = "localhost",
-        port = 5432,
-        dbname = "docker_testapp",
-        user = "postgres",
+        host = os.getenv("db_host","localhost"),  # we added a default value for host as local will refer to container itself not the host machine.
+        port = int(os.getenv("db_port") or 5432),
+        dbname = os.getenv("db_name"),
+        user = os.getenv("db_user"),
         password = os.getenv("db_password")
     )
 
